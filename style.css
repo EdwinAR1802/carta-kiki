@@ -1,0 +1,335 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+
+  background:
+  radial-gradient(circle at top,
+  #ff6ba7 0%,
+  #2a103d 45%,
+  #09010f 100%);
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  position:relative;
+}
+
+/* Glow fondo */
+.bg-glow{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:
+  radial-gradient(circle,
+  rgba(255,255,255,.15) 0%,
+  transparent 60%);
+
+  filter:blur(60px);
+  animation:pulse 6s ease-in-out infinite;
+}
+
+@keyframes pulse{
+  0%,100%{
+    transform:scale(1);
+    opacity:.7;
+  }
+
+  50%{
+    transform:scale(1.2);
+    opacity:1;
+  }
+}
+
+/* Container */
+.container{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Carta */
+.card-wrapper{
+  position:relative;
+  cursor:pointer;
+  perspective:1200px;
+}
+
+/* Sobre */
+.envelope{
+  position:relative;
+  width:340px;
+  height:240px;
+
+  background:
+  linear-gradient(145deg,
+  #ffb6d5,
+  #ff72ad);
+
+  border-radius:20px;
+
+  box-shadow:
+  0 0 30px rgba(255,105,180,.5),
+  0 0 80px rgba(255,105,180,.3);
+
+  overflow:visible;
+}
+
+/* Tapa */
+.flap{
+  position:absolute;
+  top:0;
+  left:0;
+
+  width:100%;
+  height:100%;
+
+  background:#f8b1d0;
+
+  clip-path:polygon(0 0,100% 0,50% 52%);
+
+  transform-origin:top;
+  transition:1s ease;
+
+  z-index:5;
+}
+
+/* Carta interna */
+.letter{
+  position:absolute;
+
+  left:50%;
+  top:10px;
+
+  transform:translateX(-50%);
+
+  width:88%;
+  height:340px;
+
+  background:
+  rgba(255,255,255,.14);
+
+  backdrop-filter:blur(18px);
+
+  border:
+  1px solid rgba(255,255,255,.2);
+
+  border-radius:20px;
+
+  padding:25px;
+
+  text-align:center;
+
+  opacity:0;
+
+  transition:1s ease;
+
+  z-index:2;
+
+  overflow:visible;
+}
+
+/* Abrir */
+.card-wrapper.open .flap{
+  transform:rotateX(180deg);
+  z-index:-1;
+}
+
+.card-wrapper.open .letter{
+  top:-170px;
+  opacity:1;
+}
+
+/* Foto */
+.photo-box{
+  width:160px;
+  height:160px;
+
+  margin:0 auto 15px;
+
+  border-radius:50%;
+  overflow:hidden;
+
+  border:5px solid rgba(255,255,255,.7);
+
+  box-shadow:
+  0 0 25px rgba(255,255,255,.5),
+  0 0 40px rgba(255,105,180,.7);
+
+  animation:float 4s ease-in-out infinite;
+}
+
+.photo-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* Float */
+@keyframes float{
+  0%,100%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+}
+
+/* Título */
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:48px;
+  color:white;
+
+  margin-bottom:10px;
+
+  text-shadow:
+  0 0 20px rgba(255,255,255,.8);
+}
+
+/* Texto */
+.message{
+  color:white;
+  font-size:15px;
+  line-height:1.7;
+
+  opacity:.95;
+
+  margin-bottom:18px;
+}
+
+/* Firma */
+.signature{
+  color:#ffe3f0;
+  font-size:14px;
+}
+
+/* Texto flotante */
+.floating-text{
+  margin-top:40px;
+
+  color:white;
+  font-size:20px;
+  font-weight:500;
+
+  text-shadow:
+  0 0 20px rgba(255,255,255,.7);
+
+  animation:floating 4s ease-in-out infinite;
+}
+
+@keyframes floating{
+  0%,100%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+}
+
+/* Corazones */
+.heart{
+  position:absolute;
+  color:#ff8fc1;
+  pointer-events:none;
+
+  text-shadow:
+  0 0 20px rgba(255,105,180,1);
+
+  animation:rise linear forwards;
+}
+
+@keyframes rise{
+  0%{
+    transform:translateY(0) scale(.8);
+    opacity:0;
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(-120vh) scale(1.5);
+    opacity:0;
+  }
+}
+
+/* Música */
+.music-btn{
+  position:fixed;
+
+  top:20px;
+  right:20px;
+
+  width:55px;
+  height:55px;
+
+  border:none;
+  border-radius:50%;
+
+  background:
+  rgba(255,255,255,.15);
+
+  backdrop-filter:blur(10px);
+
+  color:white;
+  font-size:24px;
+
+  cursor:pointer;
+
+  z-index:50;
+
+  transition:.3s;
+
+  box-shadow:
+  0 0 20px rgba(255,255,255,.2);
+}
+
+.music-btn:hover{
+  transform:scale(1.1);
+}
+
+/* Responsive */
+@media(max-width:480px){
+
+  .envelope{
+    width:300px;
+    height:220px;
+  }
+
+  .letter{
+    width:90%;
+    height:320px;
+    z-index:10;
+  }
+
+  .photo-box{
+    width:140px;
+    height:140px;
+  }
+
+  h1{
+    font-size:40px;
+  }
+
+  .floating-text{
+    font-size:16px;
+    text-align:center;
+    padding:0 20px;
+  }
+
+}
